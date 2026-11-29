@@ -1,0 +1,45 @@
+- Değişken, bir değere isim verip onu programda tekrar kullanmamızı sağlar.
+- `int` tam sayıları, `float` ondalıklı sayıları, `str` metinleri, `bool` ise `True` ve `False` değerlerini temsil eder.
+- `int()`, `float()` ve `str()` bir değeri ilgili veri tipine dönüştürmek için kullanılır.
+- `input()` kullanıcıdan veri alır. Kullanıcı sayı yazsa bile girilen değer metin olarak gelir.
+- `print()` ekrana çıktı yazdırır.
+- f-string, değişkenlerin değerlerini metin içine yerleştirmeyi sağlar. `:.2f` bir sayıyı virgülden sonra iki basamakla gösterir.
+- matematiksel işlemler toplama, çıkarma, çarpma ve bölme yapar.
+- `//` bölme sonucunu aşağı yuvarlar, `%` bölmeden kalanı verir.
+- `==` iki değerin eşitliğini, `!=` farklılığını kontrol eder. `<` ve `>` küçüklük ve büyüklük karşılaştırır.
+- `and` iki koşulun da doğru olmasını, `or` en az birinin doğru olmasını kontrol eder. `not` koşulun sonucunu tersine çevirir.
+- `if` ilk koşulu kontrol eder. Koşul doğruysa o blok çalışır.
+- `elif` önceki koşullar sağlanmadığında yeni bir koşulu kontrol eder.
+- `else` önceki koşulların hiçbiri sağlanmadığında çalışır.
+- İç içe koşul, bir koşul sağlandıktan sonra onun içinde başka bir koşulu kontrol etmeye yarar.
+- `for` bir listedeki elemanları veya bir sayı aralığını sırayla dolaşır.
+- `while` verilen koşul doğru kaldığı sürece aynı işlemleri tekrarlar.
+- `range()` bir tam sayı aralığı oluşturur. Bitiş değeri aralığa dahil edilmez.
+- `break` döngüyü bitirir. `continue` o turun kalanını atlayıp sonraki tura geçer.
+- `list` sıralı ve değiştirilebilir bir koleksiyondur. `append()` sona eleman ekler, `pop()` varsayılan olarak son elemanı çıkarır.
+- `tuple` sıralıdır. Oluşturulduktan sonra elemanları değiştirilemez.
+- `set` her farklı değeri bir kez saklar. `add()` eleman ekler, `discard()` belirtilen elemanı varsa siler.
+- `dict` verileri anahtar-değer çiftleri hâlinde saklar. Bir değere anahtarıyla erişilir.
+- `strip()` metnin başındaki ve sonundaki boşlukları temizler.
+- `split()` metni belirtilen ayırıcıya göre parçalara böler.
+- `lower()` harfleri küçültür, `upper()` büyütür.
+- `replace()` metindeki bir ifadeyi başka bir ifadeyle değiştirir.
+- `join()` metin parçalarını seçilen ayırıcıyla birleştirir.
+- `len()` bir metindeki karakter sayısını verir.
+- Fonksiyon, bir işlemi isimlendirip tekrar kullanmamızı sağlar. `def` ile tanımlanır.
+- Parametre, fonksiyonun dışarıdan aldığı değere verilen isimdir.
+- Varsayılan değer, fonksiyon çağrılırken ilgili parametre için değer verilmezse kullanılır.
+- `return` fonksiyonu bitirir ve sonucu çağrıldığı yere gönderir.
+- `open()` dosya açar. `with open()` kullanıldığında işlem bitince dosya otomatik kapanır.
+- `r` dosyayı okumak için açar. `w` içeriği baştan yazar. `a` mevcut içeriğin sonuna ekleme yapar.
+- `read()` dosyanın içeriğini okur. `write()` dosyaya metin yazar.
+- `import` başka bir modüldeki hazır araçları programa ekler.
+- `random` rastgele sayı üretmek veya rastgele seçim yapmak için kullanılır.
+- `datetime` tarih ve saat işlemlerinde kullanılır.
+- `json` liste ve sözlük gibi verileri JSON biçiminde kaydetmek ve geri okumak için kullanılır.
+- `class` bir nesnenin hangi bilgileri tutacağını ve hangi işlemleri yapabileceğini tanımlar.
+- Nesne, bir sınıftan oluşturulan örnektir. Örneğin her banka hesabı, `Hesap` sınıfından oluşturulan ayrı bir nesne olabilir.
+- `__init__` nesnenin başlangıç değerlerini ayarlar.
+- `self` işlem yapılan nesneyi gösterir.
+
+
