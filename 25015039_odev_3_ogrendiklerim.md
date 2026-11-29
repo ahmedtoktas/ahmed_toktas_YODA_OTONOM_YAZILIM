@@ -1,5 +1,6 @@
+öğrenirken Harvard'ın CS50P programını kaynak aldım.
 - Değişken, bir değere isim verip onu programda tekrar kullanmamızı sağlar.
-- `int` tam sayıları, `float` ondalıklı sayıları, `str` metinleri, `bool` ise `True` ve `False` değerlerini temsil eder.
+- `int` tam sayı `float` ondalıklı sayı `str` metin `bool` ise `True/False` mantığını temsil eder.
 - `int()`, `float()` ve `str()` bir değeri ilgili veri tipine dönüştürmek için kullanılır.
 - `input()` kullanıcıdan veri alır. Kullanıcı sayı yazsa bile girilen değer metin olarak gelir.
 - `print()` ekrana çıktı yazdırır.
