@@ -1,1 +1,102 @@
+imread bir dosyayı okuyup sayı dizisine dönüştürmeye yarar.
+imshow WaitKey çağırılınca pencere açar.
+WaitKey(x) bir tuşa basılana kadar x saniye beklemesini sağlayan komuttur.
+destroyAllWindows açık olan pencerelerin hepsini kapatır.
+imwrite diziyi dosyaya yazar.
+Görüntü her hücresi bir piksel olan bir tablodur ve her pikselde 3 sayı var.
+shape yükseklik, genişlik ve kanaldan oluşur. Önce satır sonra sütun gelir.
+Gri görüntüde shape 2 elemanlıdır.
+yüzün görüldüğü ilk an time.time() olarak kaydedilmeli, yüz yoksa değişken None yapılmalı.
+kodlama kısmı:
+-----
+import cv2
+import time
+from collections import deque 
+#lazım olan kütüphaneleri ekledim.
 
+
+yuz_modeli = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+#yüz modelini tanımladım.
+
+def kamerayi_ac(kaynak):
+    kamera = cv2.VideoCapture(kaynak)
+    if not kamera.isOpened():
+        print("kamera açılmadı.")
+        return None
+    return kamera
+#kamera.isOpened() fonksiyonu bize kameranın açık olup olmadığını verdiğinden özel kamera fonksiyonunda False vermesi durumunda None cevabını vermesi gerekir.
+
+
+def merkez_hesapla(x, y, w, h):
+    merkez_x = x + w // 2
+    merkez_y = y + h // 2
+    return merkez_x, merkez_y
+
+
+def sureyi_guncelle(yuz_var_mi, baslangic_zamani):
+    if yuz_var_mi:
+        if baslangic_zamani is None:   # yüz yeni göründü
+            baslangic_zamani = time.time()
+        gecen_sure = time.time() - baslangic_zamani
+    else:                              # yüz yok, sayaç sıfırlanır
+        baslangic_zamani = None
+        gecen_sure = 0
+    return baslangic_zamani, gecen_sure
+#time.time() 1970ten bu yana geçen zamanı kaydeder. yüzün ne kadar göründüğünü kaydederiz.
+
+
+def sag_uste_yaz(frame, metin):
+    (genislik, yukseklik), _ = cv2.getTextSize(metin, cv2.FONT_HERSHEY_SIMPLEX, 0.7, 2)
+    x = frame.shape[1] - genislik - 10
+    cv2.putText(frame, metin, (x, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
+#yazınını genişliğini ölçerek sağ kenara yaslıyoruz.
+
+
+
+def kapat(kamera):
+    kamera.release() #kamera verisine diğer uygulamaların erişebilmesini sağlar.
+    cv2.destroyAllWindows() #pencerelerin hepsi kapatıldı.
+    print("Program kapatildi.")
+
+
+def main():
+    kamera = kamerayi_ac(0)   # video için: kamerayi_ac("video.mp4")
+    if kamera is None:
+        return
+
+    baslangic_zamani = None
+    merkez_noktalari = deque(maxlen=60)   # son 60 merkez noktası
+    onceki_zaman = time.time()
+
+    while True:
+        ret, frame = kamera.read() #kameranın okunmasını sağlayan komut. ret kameranın başarıyla okutulup okutulmadığını kontrol eder. framse ise okunan görüntünün kendisidir.
+        if not ret:
+            print("Kare okunamadi, program sonlaniyor.")
+            break
+
+        if yuz is not None:
+            x, y, w, h = yuz #yüzün merkezi noktası tanımlandı.
+            cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
+            merkez = merkez_hesapla(x, y, w, h)
+            cv2.circle(frame, merkez, 4, (0, 0, 255), -1)
+            cv2.putText(frame, "Merkez: " + str(merkez), (10, 30),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+            merkez_noktalari.append(merkez)
+        else:
+            merkez_noktalari.clear()   # yüze kamera tarafından erişilemediğinde elde edilen merkezn oktası silinir.
+
+        baslangic_zamani, gecen_sure = sureyi_guncelle(yuz is not None, baslangic_zamani)
+        sag_uste_yaz(frame, "Sure: " + str(round(gecen_sure, 1)) + " sn")
+
+        izi_ciz(frame, merkez_noktalari)
+
+
+        cv2.imshow("Yuz Takibi", frame)
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            break
+
+    kapat(kamera)
+
+
+if __name__ == "__main__":
+    main()
