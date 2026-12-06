@@ -100,3 +100,42 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+--------------------------
+
+
+## Makine öğrenmesi nedir?
+
+Klasik programlamada kuralları biz yazarız, bilgisayar da bu kurallara göre sonuç üretir. Makine öğrenmesinde ise kuralları yazmıyoruz; modele bir sürü örnek ve bu örneklerin doğru cevaplarını veriyoruz, kuralları model kendisi çıkarıyor. Mesela bir dur tabelasını "kırmızı ve sekizgen" diye kodlamaya çalışsak gölge, gece, bulanıklık gibi durumlarda bu kural bozulur. Model ise farklı koşullardaki binlerce örneği görerek genelleme yapmayı öğrenir.
+
+Öğrenme kısmı şöyle oluyor: Model bir tahmin yapıyor, bu tahmin doğru cevapla karşılaştırılıp ne kadar yanlış olduğu hesaplanıyor (loss), sonra modelin içindeki ağırlıklar hatayı azaltacak şekilde biraz güncelleniyor. Bu döngü binlerce kez tekrarlanınca model giderek daha az hata yapıyor.
+
+## Sınıflandırma ve nesne tespiti
+
+Sınıflandırma sadece "bu görüntüde ne var" sorusunu cevaplar ve tüm görüntüye tek bir etiket verir. Nesne tespiti ise "ne var ve nerede" sorusunu cevaplar; görüntüdeki her nesnenin etrafına bir kutu çizer ve sınıfını söyler. Aynı karede hem trafik ışığı hem tabela olabileceği ve aracın bunların yerini bilmesi gerektiği için bizim işimiz nesne tespiti.
+
+##YOLO nedir?
+
+YOLO, gerçek zamanlı nesne tespiti yapan bir model. 
+Eski yöntemler önce görüntüde nesne olabilecek bölgeleri bulup sonra her birini ayrı ayrı inceliyordu, bu da yavaştı. YOLO ise görüntüyü ağdan tek seferde geçirip bütün kutuları ve sınıfları aynı anda tahmin ediyor.
+Otonom araçlarda tercih edilmesinin sebebi hızlı olması. Araç hareket ederken her kareyi milisaniyeler içinde işlemek gerekiyor, YOLO bunu yapabiliyor. Ayrıca küçük versiyonları araç üstündeki bilgisayarlarda rahatça çalışabiliyor ve kendi verimizle kolayca eğitilebiliyor. Şu an en yaygın kullanılanı Ultralytics'in kütüphanesidir..
+
+#Veri seti ve etiketleme
+
+Önce tespit etmek istediğimiz nesnelerin fotoğrafları toplanıyor. Farklı ışık, açı ve mesafelerden çekilmiş olması önemli, yoksa model sadece ideal koşullarda çalışır. Sonra her fotoğraftaki nesnelerin etrafına kutu çizilip sınıfı belirtiliyor, buna etiketleme deniyor. Bunun için Roboflow, CVAT, Label Studio gibi araçlar kullanılıyor.
+
+YOLO formatında her görüntünün aynı isimde bir .txt dosyası oluyor ve her satırda bir nesne yazıyor:
+
+```
+sınıf_id x_merkez y_merkez genişlik yükseklik
+```
+
+Koordinatlar 0 ile 1 arasında normalize edilmiş değerler. Veri seti genelde train, validation ve test olarak üçe bölünüyor ve sınıf isimleriyle klasör yolları bir `data.yaml` dosyasında tutuluyor.
+
+Epoch: Modelin tüm eğitim verisini bir kez baştan sona görmesi. Az olursa model yeterince öğrenemiyor, çok olursa veriyi ezberliyor (overfitting).
+Batch: Verinin hepsi aynı anda işlenemediği için küçük gruplara bölünüyor, her gruba batch deniyor. Model her batch'ten sonra ağırlıklarını güncelliyor. GPU belleği yetmezse batch size düşürülüyor.
+Önceden eğitilmiş model:** Sıfırdan eğitmek yerine, büyük bir veri setinde (COCO gibi) zaten eğitilmiş bir modeli alıp kendi verimizle eğitmeye devam ediyoruz. Model şekil, kenar gibi genel şeyleri zaten bildiği için çok daha az veriyle ve daha kısa sürede iyi sonuç alıyoruz.
+Precision: Modelin bulduğu nesnelerin ne kadarının gerçekten doğru olduğunu gösteriyor. Düşükse model çok yanlış alarm veriyor.
+Recall: Gerçekte var olan nesnelerin ne kadarını modelin bulabildiğini gösteriyor. Düşükse model çok şey kaçırıyor. Araçta kırmızı ışığı kaçırmak tehlikeli olduğu için bu önemli.
+mAP: Tüm sınıflar ve farklı güven eşikleri için precision ve recall'u birlikte değerlendiren genel başarı skoru. mAP50 kutunun kabaca doğru yerde olmasına bakarken, mAP50-95 kutunun ne kadar düzgün yerleştirildiğini de hesaba katıyor.
+Confusion matrix: Modelin hangi sınıfı hangi sınıfla karıştırdığını gösteren tablo. Köşegendekiler doğru tahminler, dışındakiler karışıklıklar. Mesela "sağa dönülmez" ile "sola dönülmez" sık karışıyorsa bu tabloda hemen görünüyor ve o sınıflar için daha fazla veri gerektiğini anlıyoruz.
